@@ -30,6 +30,7 @@ $$S_{max} = S_{inf} \cdot (1 - \exp(-\kappa \cdot LAI))$$
 
 The latter model requires additional model parameters, which include the maximum canopy storage (mm) and an exponent. These parameters can also be specified per land use class, for which a look-up table is required. Only use the Maximum Canopy Storage Table input field when a table is used, otherwise leave this input field empty.
 
+# References
 Von Hoyningen-Huene, J., 1981. Die Interzeption des Niederschlags in landwirtschaftlichen Pflanzenbeständen. Arbeitsbericht Deutscher Verband für Wasserwirtschaft und Kulturbau, Braunschweig.
 
 Aston, A.R., 1979. Rainfall interception by eight small trees. Journal of Hydrology, 42(3–4), pp.383–396. doi:10.1016/0022-1694(79)90057-X

@@ -220,14 +220,14 @@ tabs:
           - name: "Lake_wbal"
             section: "REPORTING"
             depends_on: "LakeFLAG"
-            label: "Lake Water Balance Time Series in mm"
+            label: "Lake Water Balance Time Series in m<sup>3</sup> day<sup>-1</sup>"
             type: "flag"
             default: false
 
           - name: "Res_wbal"
             section: "REPORTING"
             depends_on: "ResFLAG"
-            label: "Reservoir Water Balance Time Series in mm"
+            label: "Reservoir Water Balance Time Series in m<sup>3</sup> day<sup>-1</sup>"
             type: "flag"
             default: false
 
@@ -1507,15 +1507,6 @@ tabs:
             - "RoutFLAG"
           default: "0.045"
       
-        - name: "channelSmooth"
-          section: "ROUTING"
-          label: "Number of Cells for Channel Smoothing Algorithm"
-          type: "scalar"
-          depends_on: 
-            - "travelTimeFLAG"
-            - "RoutFLAG"
-          default: "20"
-      
         - name: "thresholdIteration"
           section: "ROUTING"
           label: "Threshold for Travel Time Iteration (m<sup>3</sup> s<sup>-1</sup>)"
@@ -1704,6 +1695,7 @@ tabs:
 
       - name: reservoir_parameters
         type: group_box
+        help_id: help_reservoir
         label: Reservoir Parameters
         depends_on: 
           - "RoutFLAG"
@@ -1783,11 +1775,12 @@ tabs:
           - "SedTransFLAG"
         parameters:      
         - name: "TrapEffTab"
-          section: "SEDIMENT_TRANS"
-          label: "Reservoir Trapping Efficiency"
+          section: "RESERVOIR"
+          label: "Reservoir Trapping Efficiency Table"
           type: "file_input"
+          path_style: "relative"
           extension: "*.tbl"
-          default: "trapefftab.tbl"
+          default: ""
 
   irrigation:
     label: "Irrigation"
@@ -1804,6 +1797,7 @@ tabs:
 
       - name: irrigation_parameters
         type: group_box
+        help_id: help_irrigation
         label: Irrigation Parameters
         depends_on: "IrrigationFLAG"
         parameters:
