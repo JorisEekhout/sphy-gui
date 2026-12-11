@@ -2314,6 +2314,15 @@ tabs:
           extension: "*.map"
           default: "conservation/land_use_change.map"
 
+        - name: "landUseChangeTable"
+          section: "CONSERVATION"
+          label: "Land Use Conversion"
+          type: "file_input"
+          depends_on: "landUseChangeFLAG"
+          path_style: "relative"
+          extension: "*.tbl"
+          default: ""
+
       - name: conservation_pedotransfer
         type: group_box
         help_id: help_conservation_pedotransfer

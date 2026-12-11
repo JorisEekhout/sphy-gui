@@ -42,7 +42,7 @@ if os.path.exists(bundled_sphy_path):
 else:
     # If it doesn't exist, we are in your dev environment! Use the G: drive.
     SPHY_SCRIPT_PATH = r"g:\Otros ordenadores\Mi PC\versions\SPHY-github\sphy.py"
-    # SPHY_SCRIPT_PATH = r"c:\research\versions\SPHY-github\sphy.py"
+    # SPHY_SCRIPT_PATH = r"c:\research\models\SPHY\versions\SPHY-github\sphy.py"
 
 
 if getattr(sys, 'frozen', False):
