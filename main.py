@@ -1,3 +1,4 @@
+from version import __version__
 import sys
 import multiprocessing
 import yaml
@@ -807,9 +808,10 @@ class AboutDialog(QDialog):
         # --- Content ---
         info_label = QLabel(
             "<h2 style='margin-bottom: 0px;'>SPHY Model GUI</h2>"
-            "<p style='margin-top: 0px; color: #7f8c8d;'>Version 1.0</p>"
+            f"<p style='margin-top: 0px; color: #7f8c8d;'>Version {__version__}</p>"
             "<p>A graphical user interface for configuring and running the Spatial Processes in HYdrology (SPHY) model.</p>"
-            "<p><b>Model Engine:</b> This GUI runs a modified version of SPHY v3.0. The specific source code can be found on <a href='https://github.com/FutureWater/SPHY/tree/channel_module'>GitHub</a>.</p>"
+            "<p><b>GUI Code:</b> <a href='https://github.com/JorisEekhout/sphy-gui'>SPHY GUI</a></p>"
+            "<p><b>Model Code:</b> This GUI runs a modified version of SPHY v3.0. The specific source code can be found on <a href='https://github.com/FutureWater/SPHY/tree/channel_module'>GitHub</a>.</p>"
             "<p><b>Documentation:</b> <a href='https://futurewater.gitbook.io/sphy-manual/'>SPHY Manual</a></p>"
             "<p><b>SPHY Website:</b> <a href='https://sphymodel.com/'>sphymodel.com</a></p>"
             "<br>"
@@ -840,7 +842,7 @@ class AboutDialog(QDialog):
 class ConfigEditor(QMainWindow):
     def __init__(self, config_data, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("SPHY Model GUI v1.0")
+        self.setWindowTitle(f"SPHY Model GUI v{__version__}")
         
         self.tabs_data = config_data 
         self.widgets = {}
@@ -2419,7 +2421,7 @@ if __name__ == "__main__":
     
     # Version Info
     painter.setFont(QFont("Segoe UI", 10))
-    painter.drawText(QRect(0, 180, 400, 30), Qt.AlignCenter, "GUI Version: 1.0  |  SPHY Version: 3.0")
+    painter.drawText(QRect(0, 180, 400, 30), Qt.AlignCenter, f"GUI Version: {__version__}  |  SPHY Version: 3.0")
     
     # Loading message
     painter.setFont(QFont("Segoe UI", 9, QFont.StyleItalic))
@@ -2438,11 +2440,6 @@ if __name__ == "__main__":
 
     tabs_data = load_gui_definition(GUI_DEF_FILE)
     if tabs_data:
-        # if os.name == 'nt':
-        #     myappid = 'sphy.gui.app.1.0' # This can be any string you want!
-        #     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
-        # app = QApplication(sys.argv)
-
         default_font = QFont("Segoe UI", 8) 
         app.setFont(default_font)
 

@@ -6,7 +6,11 @@ import shutil
 def make_release():
     print("=== SPHY Model Release Builder ===")
     version = input("Enter the version number for this release (e.g., 1.2): ").strip()
-    
+
+    # 0. Update version in version.py
+    with open("version.py", "w", encoding="utf-8") as f:
+        f.write(f'__version__ = "{version}"\n')
+
     # 1. Define Paths (Releases folder is now inside sphy-gui)
     base_dir = os.path.dirname(os.path.abspath(__file__))
     releases_dir = os.path.abspath(os.path.join(base_dir, "Releases", f"v{version}"))
