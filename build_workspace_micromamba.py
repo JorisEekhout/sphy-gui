@@ -3,15 +3,43 @@ import urllib.request
 import tarfile
 import io
 import shutil
+import tempfile
+import zipfile
 
 # --- 1. SETUP PATHS ---
 base_dir = os.path.dirname(os.path.abspath(__file__))
 build_dir = os.path.join(base_dir, 'SPHY_Installer_Build')
 src_dir = os.path.join(build_dir, 'src')
 
-# IMPORTANT: Put the exact path to your external SPHY model folder here
-sphy_model_source = r"G:\\Otros ordenadores\\Mi PC\\versions\\SPHY-github"
-# sphy_model_source = r"c:\\research\\models\\SPHY\\versions\\SPHY-github"
+# # IMPORTANT: Put the exact path to your external SPHY model folder here
+# sphy_model_source = r"G:\\Otros ordenadores\\Mi PC\\versions\\SPHY-github"
+# # sphy_model_source = r"c:\\research\\models\\SPHY\\versions\\SPHY-github"
+
+# Function to download latest model code from GitHub
+def fetch_sphy_from_github(repo_url="https://github.com/JorisEekhout/SPHY", branch="main"):
+    """Downloads a GitHub branch archive to a temp folder and returns the extracted root path."""
+    zip_url = f"{repo_url.rstrip('/')}/archive/refs/heads/{branch}.zip"
+    temp_dir = tempfile.mkdtemp(prefix="sphy_github_")
+    zip_path = os.path.join(temp_dir, f"{branch}.zip")
+
+    print(f"Downloading SPHY model from {zip_url}...")
+    urllib.request.urlretrieve(zip_url, zip_path)
+
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        zf.extractall(temp_dir)
+
+    # GitHub ZIPs extract into a single top-level folder like "SPHY-main"
+    repo_name = repo_url.rstrip("/").split("/")[-1]
+    extracted_dir = os.path.join(temp_dir, f"{repo_name}-{branch}")
+
+    os.remove(zip_path)
+    return temp_dir, extracted_dir
+
+# Fetch the model code from GitHub
+sphy_temp_dir, sphy_model_source = fetch_sphy_from_github(
+    repo_url="https://github.com/JorisEekhout/SPHY",
+    branch="main"
+)
 
 # This is where the model will sit inside the installer folder
 sphy_model_dest = os.path.join(src_dir, 'sphy_model')
@@ -165,5 +193,8 @@ timeout /t 5 >nul
 """
 with open(os.path.join(build_dir, 'install_env.bat'), 'w') as f:
     f.write(install_bat_script)
+
+# Cleanup temporary files
+shutil.rmtree(sphy_temp_dir, ignore_errors=True)
 
 print(f"\n✅ Success! Workspace ready at: {build_dir}")

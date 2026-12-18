@@ -9,7 +9,7 @@ A standalone PyQt-based Graphical User Interface for configuring, running, and a
 
 ## 🌍 Model Version & Scientific Scope
 
-This GUI is built around a [extended version of the SPHY model](https://github.com/FutureWater/SPHY/tree/channel_module) developed and maintained by the **University of Murcia** and **CEBAS-CSIC**. 
+This GUI is built around a [extended version of the SPHY model](https://github.com/JorisEekhout/SPHY) developed and maintained by the **University of Murcia** and **CEBAS-CSIC**. 
 
 Compared to the standard SPHY release, this version includes several advanced hydrological, geomorphological, and soil and water conservation capabilities:
 * **Travel time routing**

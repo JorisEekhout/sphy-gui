@@ -811,7 +811,7 @@ class AboutDialog(QDialog):
             f"<p style='margin-top: 0px; color: #7f8c8d;'>Version {__version__}</p>"
             "<p>A graphical user interface for configuring and running the Spatial Processes in HYdrology (SPHY) model.</p>"
             "<p><b>GUI Code:</b> <a href='https://github.com/JorisEekhout/sphy-gui'>SPHY GUI</a></p>"
-            "<p><b>Model Code:</b> This GUI runs a modified version of SPHY v3.0. The specific source code can be found on <a href='https://github.com/FutureWater/SPHY/tree/channel_module'>GitHub</a>.</p>"
+            "<p><b>Model Code:</b> This GUI runs a modified version of SPHY v3.0. The specific source code can be found on <a href='https://github.com/JorisEekhout/SPHY'>GitHub</a>.</p>"
             "<p><b>Documentation:</b> <a href='https://futurewater.gitbook.io/sphy-manual/'>SPHY Manual</a></p>"
             "<p><b>SPHY Website:</b> <a href='https://sphymodel.com/'>sphymodel.com</a></p>"
             "<br>"
